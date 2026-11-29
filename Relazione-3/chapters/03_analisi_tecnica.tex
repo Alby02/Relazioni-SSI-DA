@@ -1,0 +1,31 @@
+\section{Analisi tecnica}
+\label{sec:analisi-tecnica}
+
+\subsection{sezione 3.1}
+
+\subsection{Remote attestation}
+La Remote Attestation è un meccanismo di sicurezza che permette a un soggetto esterno di verificare l'autenticità e lo stato di sicurezza di un Trusted Execution Environment (TEE), prima di affidargli dati sensibili o chiavi crittografiche.
+Questo processo può essere schematizzato attraverso tre attori principali:
+\begin{enumerate}
+    \item \textbf{Attester:} è l'entità che richiede l'accesso alle risorse protette, spesso rappresentata da un'applicazione su una macchina virtuale (VM). Per dimostrare la propria affidabilità, fornisce delle prove relative alla propria identità e al proprio stato di sicurezza.
+    Il TEE utilizza una radice di attendibilità per i report (\textit{root of trust for reporting}), che recupera le misurazioni dalla radice di attendibilità per l'archiviazione (\textit{root of trust for storage}) e le incorpora in un report di attestazione firmato crittograficamente.
+    Il report contiene informazioni come: l'impronta crittografica dello stato misurato detta (\textit{measurement}), le versioni del Trusted Computing Base (TCB) e le configurazioni di sicurezza. Può inoltre includere un valore casuale monouso detto (\textit{nonce}), che viene fornito dal Verifier per contrastare attacchi di tipo replay.
+    
+    \item \textbf{Verifier:} è il soggetto incaricato di verificare l'autenticità delle prove ricevute. Controlla la firma crittografica, la catena di certificati, l'eventuale nonce e la conformità delle informazioni ai requisiti di sicurezza prestabiliti. Se la verifica ha esito positivo, produce un risultato dell'attestazione (\textit{attestation result}), che può essere firmato digitalmente.
+    
+    \item \textbf{Relying Party:} è l'entità che gestisce l'accesso alle risorse protette. Riceve e verifica il risultato dell'attestazione e, in caso di esito positivo, autorizza l'Attester ad accedere alle risorse richieste, ad esempio attraverso il rilascio di chiavi crittografiche.
+\end{enumerate}
+Nel caso di AMD SEV-SNP, il report di attestazione viene firmato mediante la \textit{Versioned Chip Endorsement Key} (VCEK), una chiave crittografica derivata da un segreto specifico del processore e dalla versione del TCB. Come mostrato in Figura~\ref{fig:amd-vcek}, la firma può essere verificata attraverso una catena di certificati che risale fino alla radice di fiducia AMD. 
+\cite{google-attestation,ccc-attestation,amd-snp-attestation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{AMD_VCEK.png}
+    \hfill
+    \includegraphics[width=0.35\textwidth]{AMD_CERTIFICATI.png}
+    \caption{Derivazione della VCEK e catena di certificazione AMD SEV-SNP. \cite{amd-snp-attestation}}    \label{fig:amd-vcek}
+\end{figure}
+
+Intel TDX, invece, utilizza un \textit{Quoting Enclave} per generare un'attestazione firmata \textit{Quote}, la cui chiave di firma viene certificata attraverso la \textit{Provisioning Certification Key} (PCK). \cite{intel-tdx-attestation}
+
+La ricerca \textit{TEE.fail} ha evidenziato vulnerabilità sia in Intel che in AMD, sfruttando attacchi fisici al bus della memoria DDR5.
+Nel caso di Intel SGX e TDX, i ricercatori hanno estratto la PCK, rendendo possibile la falsificazione delle attestazioni, mentre su AMD SEV-SNP hanno recuperato una chiave crittografica privata dalla memoria di una VM protetta. \cite{tee-fail}
