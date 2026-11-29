@@ -1,7 +1,23 @@
 \section{Analisi tecnica}
 \label{sec:analisi-tecnica}
 
-\subsection{sezione 3.1}
+\subsection{TEE a livello di VM: AMD SEV-SNP, Intel TDX e cenno a SGX}
+\label{subsec:tee-vm}
+
+Nel cloud moderno i \emph{Trusted Execution Environment} (TEE) più diffusi operano a livello di intera macchina virtuale, dando origine alle cosiddette \emph{Confidential VM} (CVM)~\cite{ccc-technical-analysis}. Questo approccio consente di migrare applicazioni e sistemi operativi esistenti senza doverli riscrivere, spostando il confine di fiducia (\emph{trust boundary}) all'interno della CPU: come illustrato in Figura~\ref{fig:trust-boundary}, il sistema operativo guest e le applicazioni rimangono all'interno del perimetro fidato, mentre l'\emph{hypervisor}, il sistema operativo dell'host e il software di gestione del provider ne restano esclusi~\cite{amd-sev-snp-kaplan,intel-tdx-support}.
+
+\textbf{AMD SEV-SNP} (\emph{Secure Encrypted Virtualization -- Secure Nested Paging}) cifra la memoria RAM di ciascuna VM con una chiave dedicata, gestita da un coprocessore di sicurezza interno al chip (\emph{AMD Secure Processor}) e applicata in modo trasparente dal controller di memoria~\cite{amd-sev-snp-kaplan}. Oltre alla riservatezza, l'estensione SNP introduce una struttura hardware chiamata \emph{Reverse Map Table} (RMP), che traccia la proprietà di ogni pagina fisica di memoria. Grazie alla RMP, l'hardware impedisce all'hypervisor di rimappare, duplicare o sovrascrivere arbitrariamente le pagine appartenenti a una VM protetta~\cite{amd-sev-snp-kaplan}. Si tratta tuttavia di un'integrità di tipo \emph{logico} (controllo degli accessi da parte del software privilegiato) e non di una verifica crittografica del contenuto sul bus di memoria.
+
+\textbf{Intel TDX} (\emph{Trust Domain Extensions}) persegue un obiettivo analogo isolando le VM in ambienti chiamati \emph{Trust Domain} (TD)~\cite{intel-tdx-support}. L'isolamento è garantito da un modulo firmware autenticato e protetto dall'hardware (\emph{TDX Module}), che media le interazioni tra l'hypervisor non fidato e i singoli TD. La memoria di ciascun TD è cifrata in hardware con una chiave dedicata, mentre tabelle di paginazione protette impediscono all'hypervisor di alterare la mappatura delle pagine del guest~\cite{intel-tdx-support}. A seconda della piattaforma e della configurazione abilitata, TDX può includere forme di integrità crittografica sui dati in memoria, ma non fornisce una protezione completa contro il ripristino di vecchi stati (\emph{anti-replay}) da parte di un attaccante fisico~\cite{anssi-coco}.
+
+Un modello alternativo è rappresentato da \textbf{Intel SGX} (\emph{Software Guard Extensions}), che implementa TEE a livello di singolo processo applicativo anziché di intera VM~\cite{ccc-technical-analysis}. In SGX l'applicazione isola solo le proprie porzioni critiche all'interno di un'\emph{enclave}: ciò riduce drasticamente la \emph{Trusted Computing Base} (TCB), escludendo anche il sistema operativo guest dal perimetro di fiducia. Di contro, questo modello richiede di adattare o riprogettare il codice applicativo, risultando meno pratico per il cloud generico rispetto alle CVM basate su SEV-SNP e TDX~\cite{ccc-technical-analysis}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{trust_boundary_cvm.png}
+    \caption{Confine di fiducia logico in una Confidential VM: guest e applicazioni sono isolati dal software privilegiato e dall'infrastruttura esterna alla CPU.}
+    \label{fig:trust-boundary}
+\end{figure}
 
 \subsection{Remote attestation}
 La Remote Attestation è un meccanismo di sicurezza che permette a un soggetto esterno di verificare l'autenticità e lo stato di sicurezza di un Trusted Execution Environment (TEE), prima di affidargli dati sensibili o chiavi crittografiche.
@@ -29,3 +45,16 @@ Intel TDX, invece, utilizza un \textit{Quoting Enclave} per generare un'attestaz
 
 La ricerca \textit{TEE.fail} ha evidenziato vulnerabilità sia in Intel che in AMD, sfruttando attacchi fisici al bus della memoria DDR5.
 Nel caso di Intel SGX e TDX, i ricercatori hanno estratto la PCK, rendendo possibile la falsificazione delle attestazioni, mentre su AMD SEV-SNP hanno recuperato una chiave crittografica privata dalla memoria di una VM protetta. \cite{tee-fail}
+
+\subsection{Modello di minaccia dichiarato dai vendor}
+
+TODO
+
+\subsection{Il punto debole comune: cifratura deterministica e senza freschezza}
+\label{subsec:cifratura-deterministica}
+
+Nonostante le differenze architetturali tra AMD SEV-SNP, Intel TDX e le versioni server di SGX, tutte queste tecnologie condividono una debolezza strutturale nel modo in cui proteggono la memoria RAM: utilizzano schemi di cifratura \emph{deterministici} e privi di garanzie di \emph{freschezza}~\cite{anssi-coco,tee-fail}.
+
+In una cifratura della memoria deterministica, il blocco cifrato dipende esclusivamente dalla chiave della VM, dal contenuto del dato e dal suo indirizzo fisico in RAM. Scrivere lo stesso valore allo stesso indirizzo produce quindi sempre esattamente lo stesso testo cifrato. Per chi riesce a osservare o manipolare fisicamente il bus di memoria, questa proprietà apre due problemi concreti~\cite{tee-fail}. Il primo è la possibilità di costruire dizionari cifrato--chiaro: monitorando il traffico sul bus, un attaccante rileva quando un dato si ripete o torna a un valore precedente e, correlando queste osservazioni con input noti o controllati, può risalire ai valori in chiaro. Il secondo è l'assenza di protezione \emph{anti-replay}: poiché il cifrato non cambia nel tempo e non è legato a un contatore, la CPU non distingue un blocco recente da uno scritto in precedenza. Un attaccante può quindi salvare una vecchia versione cifrata di un blocco di memoria e reinserirla in seguito, riportando la VM a uno stato passato senza che l'hardware rilevi l'anomalia~\cite{anssi-coco,tee-fail}.
+
+La differenza rispetto ai protocolli di sicurezza di canale è evidente: meccanismi come \textbf{TLS 1.3} ed \textbf{ESP in IPsec} prevengono questi attacchi tramite cifratura autenticata (come gli schemi \emph{AEAD}) abbinata a \emph{nonce} e numeri di sequenza, così che ogni messaggio produca un cifrato diverso e qualsiasi duplicazione o riordino venga scartato. Nei TEE per il cloud questa scelta è invece un compromesso legato a prestazioni e scalabilità~\cite{anssi-coco}: garantire integrità crittografica e freschezza su tutta la RAM richiederebbe alberi di integrità (come i \emph{Merkle tree}) con contatori di versione per ogni blocco, introducendo un sovraccarico di memoria e latenza difficile da sostenere sui server moderni dotati di centinaia di gigabyte o terabyte di RAM~\cite{tee-fail}.
