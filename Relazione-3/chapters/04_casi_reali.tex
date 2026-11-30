@@ -33,21 +33,21 @@ La Tabella~\ref{tab:attacchi} li confronta.
             & $\approx$50\,\$
             & SGX: lettura e scrittura in chiaro. SEV-SNP: attestation falsificata \\
         \hline
-        % TODO Persona 5: verificare la riga e aggiungere la citazione
-        WireTap
-            & ott 2025
-            & Intel SGX (DDR4)
-            & Interposer passivo
+        % Persona 5
+        WireTap \cite{wiretap}
+            & set 2025
+            & Intel SGX scalabile (DDR4)
+            & Interposer passivo: legge il bus e costruisce un dizionario cifrato--chiaro
             & $<$1000\,\$
-            & Chiave di attestation estratta \\
+            & Chiave ECDSA del Quoting Enclave estratta: attestation falsificata \\
         \hline
-        % TODO Persona 5: verificare la riga
+        % Persona 5
         TEE.fail \cite{tee-fail}
             & ott 2025
-            & Intel TDX, AMD SEV-SNP (DDR5)
+            & Intel SGX e TDX, AMD SEV-SNP anche con Ciphertext Hiding (DDR5)
             & Interposer passivo su DDR5
             & $<$1000\,\$
-            & Chiavi estratte, anche di attestation \\
+            & PCK e chiavi di firma estratte: attestation falsificata; attestation di una GPU Nvidia riusata \\
         \hline
     \end{tabularx}
 \end{table}
@@ -95,18 +95,37 @@ Le DDR5 non sono vulnerabili a questa scheda, ma il difetto di fondo resta: la c
 
 \subsection{WireTap}
 \label{sec:wiretap}
-% TODO Persona 5
-% - Interposer passivo, chiave di attestation estratta in 45 minuti.
-% - Effetto a cascata su Phala e Secret.
+% Persona 5
+WireTap, presentato ad ACM CCS 2025 da ricercatori del Georgia Tech e della Purdue University, colpisce Intel SGX sui server con memoria DDR4~\cite{wiretap}.
+A differenza di Battering RAM l'interposer è passivo: non cambia niente, si limita ad ascoltare quello che passa tra processore e memoria.
+Il tutto costa meno di 1000 dollari: i ricercatori hanno rallentato la memoria per poterla leggere con un logic analyzer così vecchio da funzionare con un Pentium~III~\cite{wiretap}.
+
+L'attacco sfrutta la cifratura deterministica (Sezione~\ref{subsec:cifratura-deterministica}) e il fatto che su SGX tutte le enclave usano la stessa chiave di cifratura della memoria.
+Un enclave dei ricercatori scrive, sempre allo stesso indirizzo, tutti i valori che possono comparire durante una firma ECDSA, e per ognuno si registra il cifrato che passa sul bus: si ottiene così un dizionario tra cifrato e chiaro.
+Poi si fa firmare un'attestation al \emph{Quoting Enclave}, l'enclave che firma le attestation, usando lo stesso indirizzo: confrontando il traffico con il dizionario si ricostruisce il numero casuale della firma (il \emph{nonce}) e da lì la chiave, in circa 45 minuti~\cite{wiretap}.
+Da quel momento si può far sembrare autentico qualsiasi enclave.
+
+Sulle reti di test di Phala e Secret, due blockchain che usano SGX per tenere riservati i contratti, i ricercatori hanno ottenuto le chiavi che cifrano i dati di tutti i contratti; su Crust hanno falsificato le prove di archiviazione, incassando ricompense senza conservare alcun file~\cite{wiretap}.
+Secret ha poi bloccato l'ingresso di nuovi nodi e cambiato il segreto condiviso da tutta la rete~\cite{secret-wiretap}.
+Intel ha risposto che contro un attaccante fisico la sua cifratura della memoria offre una riservatezza limitata e nessuna protezione di integrità, e che non assegnerà nemmeno un CVE~\cite{intel-encrypted-memory}.
 
 \subsection{TEE.fail}
 \label{sec:tee-fail}
-% TODO Persona 5
-% - Primo attacco al cifrato su DDR5, TDX e SEV-SNP con Ciphertext Hiding, GPU Nvidia.
-% - La 3.2 cita già l'estrazione della PCK: qui non ripeterla ma rimandare.
+% Persona 5
+TEE.fail, degli stessi gruppi di ricerca, fa la stessa cosa sulla DDR5, che Battering RAM non riusciva a colpire.
+Anche qui l'interposer costa meno di 1000 dollari, ma servono l'accesso fisico al server, i privilegi di root sull'host e una memoria rallentata a 3200 MT/s~\cite{tee-fail}.
+Cadono Intel SGX e TDX sugli Xeon di quinta generazione e AMD SEV-SNP sugli EPYC Zen 5, anche con \emph{Ciphertext Hiding} attivo: questa funzione nasconde il cifrato al software dell'host, ma non a chi legge direttamente il bus~\cite{tee-fail}.
+
+Come si arriva alla PCK è spiegato nella Sezione~\ref{sec:analisi-tecnica}; qui interessa il metodo.
+Funziona come WireTap: con un dizionario del cifrato, osservando la memoria durante una firma ECDSA, i ricercatori ricostruiscono il nonce e da lì calcolano la chiave privata~\cite{tee-fail}.
+Su SEV-SNP, dove ogni VM ha la sua chiave, basta invece guardare se un valore cifrato cambia o resta uguale durante la firma: così hanno ricavato le chiavi di firma di OpenSSL da una VM protetta~\cite{tee-fail}.
+
+Anche qui l'attacco è stato provato su sistemi reali, usando reti di test: su BuilderNet, una rete di Ethereum basata su TDX, hanno mostrato che un operatore malevolo potrebbe leggere i segreti di configurazione e anticipare le transazioni senza essere scoperto; su dstack di Phala i ricercatori hanno usato come propria l'attestation di una GPU Nvidia di un altro computer; su Secret hanno estratto la chiave master condivisa da tutti i nodi~\cite{tee-fail}.
 
 \subsection{Cosa ci insegnano i casi}
 % TODO Persona 4/5: chiudere insieme dopo la stesura di 4.3-4.4.
 La correzione di BadRAM ha chiuso un modo di creare alias, non il problema: Battering RAM ha ottenuto lo stesso effetto attivandosi dopo i controlli.
 La causa è architetturale: finché la cifratura resta deterministica e senza freschezza, chi controlla il bus può riprodurre blocchi vecchi senza che il processore se ne accorga.
 Intanto il costo dell'attacco è sceso a qualche decina di dollari.
+% Proposta Persona 5, da concordare con la Persona 4:
+WireTap e TEE.fail aggiungono un'altra cosa: per attaccare non serve nemmeno modificare la memoria, basta ascoltare il bus. E la DDR5, che ferma Battering RAM, non ferma chi ascolta.

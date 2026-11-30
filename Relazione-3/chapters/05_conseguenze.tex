@@ -1,6 +1,27 @@
 \section{Conseguenze e impatti}
 \label{sec:conseguenze}
-% TODO Persona 5 (~0,5 pag)
-% - Danno più grave: falsificazione dell'attestation (si fa credere che dati e codice girino in una CVM).
-% - L'impatto non resta sul server attaccato: una chiave estratta simula un TEE altrove (WireTap, reti intere).
-% - Piano contrattuale: "dati protetti dal provider" è una garanzia più debole di quella scritta.
+% Persona 5
+
+Per WireTap e TEE.fail non risultano danni reali: i ricercatori hanno lavorato solo su macchine proprie e su reti di test, senza toccare dati di utenti veri~\cite{wiretap,tee-fail}.
+Conviene quindi guardare a cosa questi attacchi rendono possibile.
+
+\paragraph{L'attestation falsificata.}
+È il danno più grave.
+L'attestation è il modo in cui un TEE si autentica: come una persona dimostra di possedere una password o una chiave, il TEE dimostra di possedere la chiave del processore.
+Se quella chiave viene rubata, qualsiasi macchina può spacciarsi per un TEE autentico.
+E poiché il cliente consegna chiavi e dati solo dopo un'attestation valida (Sezione~\ref{sec:analisi-tecnica}), li dà proprio all'attaccante.
+Non si perde una singola VM: cade la garanzia su cui si regge tutto il resto.
+
+\paragraph{Un danno che si allarga.}
+Con una chiave presa da una sola CPU si possono firmare attestation valide anche per altre macchine: con la PCK estratta, TEE.fail firma report SGX e TDX per carichi che non girano in nessun TEE~\cite{tee-fail}.
+Nelle reti in cui molti nodi condividono un segreto ne basta uno compromesso: dopo WireTap, Secret Network ha cambiato per precauzione il segreto di tutta la rete~\cite{secret-wiretap}.
+Una correzione dei produttori non c'è: Intel e AMD considerano questi attacchi fuori dal loro modello di minaccia (Sezione~\ref{subsec:crm-attaccanti}), e Intel non ha nemmeno assegnato un CVE~\cite{intel-encrypted-memory}.
+Resta la revoca. La PCK non cambia nemmeno al riavvio, quindi una chiave rubata resta valida finché Intel non ne revoca il certificato~\cite{tee-fail}.
+Ma per revocarla qualcuno deve prima accorgersi del furto, cosa difficile con un attacco che si limita ad ascoltare il bus; e anche dopo, la revoca protegge solo se chi verifica l'attestation controlla davvero le liste dei certificati revocati.
+
+\paragraph{Quanto vale davvero la promessa.}
+Per attaccare servono accesso fisico e privilegi sull'host, e questo limita la probabilità; ma con un'attrezzatura da meno di 1000 dollari non è più trascurabile.
+L'impatto invece è alto e va oltre la macchina colpita.
+Dichiarando gli attacchi fisici fuori dal modello di minaccia, i produttori accettano il rischio, ma a pagarlo sono i clienti.
+La promessa di proteggere i dati \enquote{anche dal provider} vale quindi contro il suo software, non contro chi entra nei suoi data center (Sezione~\ref{subsec:crm-attaccanti}).
+Lo riconosce anche Intel, quando scrive che chi si affida a una piattaforma deve conoscerne le protezioni fisiche~\cite{intel-encrypted-memory}: è una cosa che il cliente deve chiedere al provider, perché l'hardware da solo non la garantisce.
