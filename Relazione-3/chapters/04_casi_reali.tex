@@ -1,0 +1,36 @@
+\section{Casi reali}
+\label{sec:casi-reali}
+% TODO Persona 4: introduzione, tabella comune, 4.1 BadRAM, 4.2 Battering RAM (~0,75 pag)
+% TODO Persona 5: 4.3 WireTap, 4.4 TEE.fail (insieme alla sezione 5)
+% - Tabella: attacco, anno, bersaglio, meccanismo, costo, effetto.
+% - Messaggio finale: le mitigazioni di BadRAM non hanno chiuso il problema,
+%   che è architetturale; il costo dell'attacco è sceso a 50-1000 dollari.
+
+\subsection{BadRAM}
+\label{sec:badram}
+% TODO Persona 4
+% - Manomette la SPD del modulo per creare alias di indirizzi.
+% - CVE-2024-21944, gravità media (AMD-SB-3015); correzione nel firmware.
+% - Senza SPD bloccata basterebbe root sull'host: niente accesso fisico.
+
+\subsection{Battering RAM}
+\label{sec:battering-ram}
+% TODO Persona 4
+% - Interposer attivo da circa 50 dollari, DDR4.
+% - Trasparente all'avvio: aggira i controlli introdotti dopo BadRAM.
+% - SGX: lettura e scrittura in chiaro. SEV-SNP: colpisce l'attestation.
+
+\subsection{WireTap}
+\label{sec:wiretap}
+% TODO Persona 5
+% - Interposer passivo, chiave di attestation estratta in 45 minuti.
+% - Effetto a cascata su Phala e Secret.
+
+\subsection{TEE.fail}
+\label{sec:tee-fail}
+% TODO Persona 5
+% - Primo attacco al cifrato su DDR5, TDX e SEV-SNP con Ciphertext Hiding, GPU Nvidia.
+% - La 3.2 cita già l'estrazione della PCK: qui non ripeterla ma rimandare.
+
+\subsection{Cosa ci insegnano i casi}
+% TODO Persona 4/5: chiudere insieme dopo la stesura di 4.3-4.4.

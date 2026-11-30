@@ -1,5 +1,6 @@
 \section{Introduzione}
 \label{sec:introduzione}
+% Persona 1 (sezioni 1-2, bibliografia, allegato GenAI, PDF finale)
 
 I dati esistono in tre stati: a riposo (\emph{at rest}), quando sono memorizzati su disco o in un database; in transito (\emph{in transit}), quando viaggiano in rete; e in uso (\emph{in use}), quando un programma li sta elaborando~\cite{ccc-outreach}. Quando sono a riposo, si proteggono cifrandoli: chi sottrae un disco non può leggerne il contenuto. Quando sono in transito, si cifra la comunicazione, per esempio con il protocollo TLS, quello che protegge i siti web con HTTPS: chi intercetta il traffico vede solo dati illeggibili. Il terzo stato è più difficile da proteggere: per elaborare un dato, il processore deve poterlo leggere, quindi dopo la decifrazione il dato si trova in chiaro nella memoria RAM. Anche la protezione di rete termina sul server, dove i dati tornano in chiaro.
 

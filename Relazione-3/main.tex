@@ -12,7 +12,11 @@
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburlucpenalty}{9000}
 \setcounter{biburllcpenalty}{9000}
+\appto{\bibsetup}{\emergencystretch=1em}
 \usepackage{float}
+\usepackage{tabularx}
+% Colonna X allineata a sinistra: evita gli spazi enormi nelle celle strette
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.5em}
 
@@ -39,6 +43,9 @@
 \input{chapters/01_introduzione}
 \input{chapters/02_CRM}
 \input{chapters/03_analisi_tecnica}
+\input{chapters/04_casi_reali}
+\input{chapters/05_conseguenze}
+\input{chapters/06_mitigazioni}
 \input{chapters/07_conclusioni}
 \input{chapters/08_appendice_genai}
 

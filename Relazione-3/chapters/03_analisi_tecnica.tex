@@ -47,8 +47,11 @@ La ricerca \textit{TEE.fail} ha evidenziato vulnerabilità sia in Intel che in A
 Nel caso di Intel SGX e TDX, i ricercatori hanno estratto la PCK, rendendo possibile la falsificazione delle attestazioni, mentre su AMD SEV-SNP hanno recuperato una chiave crittografica privata dalla memoria di una VM protetta. \cite{tee-fail}
 
 \subsection{Modello di minaccia dichiarato dai vendor}
-
-TODO
+\label{subsec:modello-minaccia}
+% TODO Persona 3
+% Intel: SGX scalabile, nessuna integrità né anti-replay contro attaccanti fisici.
+% AMD: attacchi fisici fuori scope per SEV-SNP (AMD-SB-3040, già in bibliografia).
+% Cosa resta fuori: accesso fisico, side-channel, bug del firmware.
 
 \subsection{Il punto debole comune: cifratura deterministica e senza freschezza}
 \label{subsec:cifratura-deterministica}
