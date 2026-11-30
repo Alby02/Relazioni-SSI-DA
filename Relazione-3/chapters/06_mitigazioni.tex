@@ -8,3 +8,12 @@
 % - Sicurezza fisica: SPD bloccata (AMD, vedi BadRAM in 4.1), audit del data center, contratto.
 % - Quando ha senso fidarsi.
 % - A lungo termine: cifratura con freschezza e integrità (da verificare in letteratura).
+
+% Proposta (scritta con la Persona 4): paragrafo sui confidential container,
+% da spostare dove serve all'interno della sezione.
+\paragraph{Un caso concreto: Kubernetes nel cloud pubblico.}
+In un servizio Kubernetes gestito il \emph{control plane}, che decide dove e come eseguire i container, appartiene al provider: proprio il soggetto da cui ci si vuole proteggere.
+Il progetto Confidential Containers (CoCo) esegue ogni \emph{pod} in una propria CVM, lasciando fuori dal confine di fiducia hypervisor, altri pod e control plane~\cite{coco-design}.
+Le immagini vengono decifrate dentro la CVM, con una chiave rilasciata solo dopo un'attestation valida~\cite{coco-design}.
+Serve però anche una policy: su Azure Kubernetes Service, per esempio, impedisce all'host di eseguire comandi nel pod (\texttt{exec}) o di leggerne i log~\cite{aks-coco}.
+Su AKS la CVM si basa su AMD SEV-SNP~\cite{aks-coco}, quindi gli attacchi della Sezione~\ref{sec:casi-reali} valgono anche qui: i confidential container proteggono dal software del provider, non dall'accesso fisico ai suoi server.
