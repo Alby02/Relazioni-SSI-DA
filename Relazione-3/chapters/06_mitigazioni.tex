@@ -1,19 +1,109 @@
-\section{Mitigazioni e uso consapevole}
-\label{sec:mitigazioni}
-% TODO Persona 6 (~1 pag, poi le conclusioni)
-% - Tabella "contro chi protegge": hypervisor/admin via software sì; altri tenant sì;
-%   attaccante fisico con interposer no; compromissione del vendor o delle sue chiavi no.
-% - Verifica rigorosa dell'attestation: measurement e versione del TCB, revoche, nonce fresca, key release legato al canale (RA-TLS).
-% - Defense in depth: cifratura applicativa, chiavi a vita breve, minimo segreto in memoria.
-% - Sicurezza fisica: SPD bloccata (AMD, vedi BadRAM in 4.1), audit del data center, contratto.
-% - Quando ha senso fidarsi.
-% - A lungo termine: cifratura con freschezza e integrità (da verificare in letteratura).
 
-% Proposta (scritta con la Persona 4): paragrafo sui confidential container,
-% da spostare dove serve all'interno della sezione.
-\paragraph{Un caso concreto: Kubernetes nel cloud pubblico.}
-In un servizio Kubernetes gestito il \emph{control plane}, che decide dove e come eseguire i container, appartiene al provider: proprio il soggetto da cui ci si vuole proteggere.
-Il progetto Confidential Containers (CoCo) esegue ogni \emph{pod} in una propria CVM, lasciando fuori dal confine di fiducia hypervisor, altri pod e control plane~\cite{coco-design}.
-Le immagini vengono decifrate dentro la CVM, con una chiave rilasciata solo dopo un'attestation valida~\cite{coco-design}.
-Serve però anche una policy: su Azure Kubernetes Service, per esempio, impedisce all'host di eseguire comandi nel pod (\texttt{exec}) o di leggerne i log~\cite{aks-coco}.
-Su AKS la CVM si basa su AMD SEV-SNP~\cite{aks-coco}, quindi gli attacchi della Sezione~\ref{sec:casi-reali} valgono anche qui: i confidential container proteggono dal software del provider, non dall'accesso fisico ai suoi server.
+\section{Mitigazioni e uso consapevole}
+
+Il Confidential Computing riduce l'esposizione dei dati durante 
+l'elaborazione, ma non elimina tutti i rischi. 
+Per ottenere un livello di sicurezza adeguato è quindi necessario
+affiancare ai TEE ulteriori misure, considerando anche le minacce che 
+rimangono fuori dal modello di protezione dei produttori.
+
+\subsection{Limiti delle garanzie di protezione}
+
+La tabella 2 riassume le principali categorie di attaccanti e il livello
+di protezione offerto dai TEE analizzati, 
+secondo il rispettivo modello di minaccia.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Limiti delle garanzie di protezione offerte dai TEE}
+    \label{tab:limiti-tee}
+    \begin{tabularx}{\textwidth}{|X|X|}
+        \hline
+        \textbf{Tipologia di attaccante} & \textbf{Protezione offerta dal TEE} \\
+        \hline
+        Hypervisor o amministratore malevolo tramite software
+        & Sì, entro il modello di minaccia \\
+        \hline
+        Altri tenant della stessa infrastruttura
+        & Sì, tramite isolamento hardware \\
+        \hline
+        Attaccante fisico con interposer sulla memoria
+        & No, per gli attacchi analizzati \\
+        \hline
+        Compromissione delle chiavi di attestazione del produttore
+        & No, la catena di fiducia può essere compromessa \\
+        \hline
+    \end{tabularx}
+\end{table}
+Questa distinzione mostra che il TEE non garantisce una protezione 
+assoluta: la sua efficacia dipende dalle minacce considerate e 
+dalle assunzioni su cui si basa la tecnologia.
+
+\subsection{Verifica dell'attestation e gestione delle chiavi}
+Una prima misura riguarda la verifica della Remote Attestation. 
+Non è sufficiente controllare che il report sia firmato: 
+occorre verificare la catena dei certificati, il measurement 
+del software, la versione del TCB e lo stato di revoca dei certificati. 
+È inoltre necessario utilizzare una nonce casuale, 
+così da impedire che un attaccante riutilizzi una vecchia 
+attestazione valida 
+\cite{intel-memory-techincal}\cite{google-attestation}.
+
+È importante anche collegare l'attestation 
+al canale attraverso cui vengono trasmessi dati e chiavi. 
+Tecniche come RA-TLS (\textit{Remote Attestation over TLS}) 
+permettono di associare la prova di autenticità del TEE alla chiave utilizzata
+nella comunicazione. In questo modo, il sistema può rilasciare le chiavi 
+soltanto dopo aver verificato che il destinatario sia effettivamente 
+l'ambiente atteso, evitando che un attaccante utilizzi 
+un'attestazione valida appartenente a un'altra macchina \cite{intel-memory-techincal}.
+
+\subsection{Difesa a più livelli (Defense in Depth)}
+
+La protezione hardware dovrebbe essere affiancata da ulteriori 
+misure di sicurezza. Tra queste rientrano la cifratura applicativa  
+dei dati, l'utilizzo di chiavi temporanee e la loro rotazione 
+periodica. È inoltre opportuno limitare il tempo durante il quale 
+i segreti rimangono in memoria e, quando possibile, separare i 
+servizi che custodiscono le chiavi da quelli che elaborano i dati.
+
+Queste precauzioni non impediscono necessariamente la lettura 
+dei dati durante un'elaborazione compromessa, ma riducono 
+la quantità di informazioni esposte e le conseguenze di un eventuale 
+attacco.
+
+\subsection{Sicurezza fisica e fiducia nel provider}
+
+Gli attacchi analizzati dimostrano che la sicurezza non dipende soltanto 
+dal processore, ma anche dalla configurazione e dalla protezione 
+dei componenti hardware. Nel caso BadRAM, AMD ha introdotto 
+mitigazioni firmware per la vulnerabilità \texttt{CVE-2024-21944} 
+e raccomandazioni relative al blocco in scrittura della SPD 
+(\textit{Serial Presence Detect}) dei moduli di memoria \cite{amd-sb-3015}. 
+Queste misure contrastano quella specifica vulnerabilità, 
+ma non rappresentano una soluzione generale agli attacchi fisici 
+come WireTap e TEE.fail.
+
+Rimane quindi fondamentale che il provider protegga fisicamente 
+i server, limitando l'accesso alle infrastrutture e adottando 
+procedure di controllo e verifica. Audit indipendenti, certificazioni 
+dei data center e garanzie contrattuali possono contribuire a ridurre 
+il rischio, anche se non eliminano la necessità di fidarsi del 
+gestore dell'infrastruttura.
+
+\subsection{Quando utilizzare il Confidential Computing}
+
+Il Confidential Computing è particolarmente indicato quando si 
+vuole ridurre il rischio che hypervisor e amministratori del provider 
+possano accedere ai dati attraverso il software. È invece necessario 
+valutare con attenzione il suo impiego quando 
+si trattano informazioni di valore elevato e si considera plausibile 
+un attacco fisico all'hardware.
+
+Prima dell'adozione occorre inoltre considerare 
+la compatibilità delle applicazioni, i costi prestazionali e gli eventuali 
+vincoli legati al provider scelto. In ambito GDPR, il Confidential 
+Computing può rappresentare una misura tecnica utile per proteggere 
+i dati personali, ma non garantisce da solo la conformità al 
+regolamento, che richiede anche adeguate misure organizzative e una 
+valutazione complessiva dei rischi.
