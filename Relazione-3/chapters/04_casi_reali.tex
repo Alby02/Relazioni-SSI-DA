@@ -1,24 +1,97 @@
 \section{Casi reali}
 \label{sec:casi-reali}
-% TODO Persona 4: introduzione, tabella comune, 4.1 BadRAM, 4.2 Battering RAM (~0,75 pag)
+% Persona 4: introduzione, tabella comune, 4.1 BadRAM, 4.2 Battering RAM (~0,75 pag)
 % TODO Persona 5: 4.3 WireTap, 4.4 TEE.fail (insieme alla sezione 5)
 % - Tabella: attacco, anno, bersaglio, meccanismo, costo, effetto.
 % - Messaggio finale: le mitigazioni di BadRAM non hanno chiuso il problema,
 %   che è architetturale; il costo dell'attacco è sceso a 50-1000 dollari.
 
+Tra il 2024 e il 2025 quattro attacchi hanno colpito i TEE dal lato della memoria fisica.
+La Tabella~\ref{tab:attacchi} li confronta.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Attacchi alla memoria dei TEE a confronto.}
+    \label{tab:attacchi}
+    % L = colonna allineata a sinistra (definita in main.tex); \hsize ne fissa la larghezza relativa
+    \begin{tabularx}{\textwidth}{|>{\hsize=0.8\hsize}L|l|>{\hsize=0.9\hsize}L|>{\hsize=1.15\hsize}L|l|>{\hsize=1.15\hsize}L|}
+        \hline
+        \textbf{Attacco} & \textbf{Anno} & \textbf{Bersaglio} & \textbf{Meccanismo} & \textbf{Costo} & \textbf{Effetto} \\
+        \hline
+        BadRAM \cite{badram}
+            & dic 2024
+            & AMD SEV-SNP (DDR4/DDR5)
+            & SPD del modulo modificata: alias di indirizzi statici
+            & $<$10\,\$
+            & Lettura, corruzione e replay del cifrato; attestation falsificata \\
+        \hline
+        Battering RAM \cite{battering-ram}
+            & set 2025
+            & Intel SGX scalabile, AMD SEV-SNP (DDR4)
+            & Interposer attivo, trasparente all'avvio: alias creati a runtime
+            & $\approx$50\,\$
+            & SGX: lettura e scrittura in chiaro. SEV-SNP: attestation falsificata \\
+        \hline
+        % TODO Persona 5: verificare la riga e aggiungere la citazione
+        WireTap
+            & ott 2025
+            & Intel SGX (DDR4)
+            & Interposer passivo
+            & $<$1000\,\$
+            & Chiave di attestation estratta \\
+        \hline
+        % TODO Persona 5: verificare la riga
+        TEE.fail \cite{tee-fail}
+            & ott 2025
+            & Intel TDX, AMD SEV-SNP (DDR5)
+            & Interposer passivo su DDR5
+            & $<$1000\,\$
+            & Chiavi estratte, anche di attestation \\
+        \hline
+    \end{tabularx}
+\end{table}
+
 \subsection{BadRAM}
 \label{sec:badram}
-% TODO Persona 4
+% Persona 4
 % - Manomette la SPD del modulo per creare alias di indirizzi.
 % - CVE-2024-21944, gravità media (AMD-SB-3015); correzione nel firmware.
 % - Senza SPD bloccata basterebbe root sull'host: niente accesso fisico.
+Ogni modulo di RAM contiene un piccolo chip, la \emph{Serial Presence Detect} (SPD), che comunica al processore la dimensione del modulo.
+BadRAM lo modifica perché dichiari il doppio della memoria reale~\cite{badram}.
+Il processore usa allora indirizzi \enquote{fantasma} che finiscono sulle stesse celle di indirizzi reali: si crea un \emph{alias}, cioè due indirizzi che puntano allo stesso dato.
+Attraverso l'alias l'attaccante legge e sovrascrive il cifrato della memoria del guest, aggirando i controlli del processore.
+Bastano componenti da meno di 10 dollari~\cite{badram}.
+
+Su AMD SEV-SNP l'attacco sfrutta la cifratura deterministica (Sezione~\ref{subsec:cifratura-deterministica}): un blocco cifrato rimesso al suo posto si decifra ancora nello stesso valore.
+L'attaccante può così riprodurre il measurement atteso durante l'attestation e intanto inserire una backdoor nella VM~\cite{badram}.
+Intel TDX e SGX scalabile controllano già gli alias, e su di essi l'attacco non è riuscito.
+
+AMD ha registrato la vulnerabilità come CVE-2024-21944, di gravità media, e l'ha corretta con un firmware che verifica la configurazione della memoria all'avvio~\cite{amd-sb-3015}.
+L'accesso fisico, però, serve solo se la SPD è bloccata in scrittura.
+Altrimenti, secondo i ricercatori, basterebbero i privilegi di root sull'host~\cite{badram,amd-sb-3015}.
+L'attacco sarebbe quindi alla portata del software privilegiato del provider, cioè proprio dell'attaccante da cui il TEE promette di proteggere (Sezione~\ref{subsec:crm-attaccanti}).
 
 \subsection{Battering RAM}
 \label{sec:battering-ram}
-% TODO Persona 4
+% Persona 4
 % - Interposer attivo da circa 50 dollari, DDR4.
 % - Trasparente all'avvio: aggira i controlli introdotti dopo BadRAM.
 % - SGX: lettura e scrittura in chiaro. SEV-SNP: colpisce l'attestation.
+Battering RAM, degli stessi autori, aggira la correzione di BadRAM~\cite{battering-ram}.
+È un \emph{interposer}, una piccola scheda da circa 50 dollari inserita tra lo slot della scheda madre e il modulo DDR4.
+Durante l'avvio è trasparente, quindi i controlli sugli alias non trovano nulla.
+A sistema avviato l'attaccante la attiva e crea gli alias a runtime, dopo i controlli.
+
+Su Intel SGX scalabile tutte le enclave condividono la stessa chiave di cifratura della memoria.
+Il cifrato copiato da un'enclave dell'attaccante si decifra quindi correttamente in quella della vittima, che diventa leggibile e scrivibile in chiaro~\cite{battering-ram}.
+Su AMD SEV-SNP le chiavi sono diverse per ogni VM, e l'attacco colpisce allora l'attestation.
+L'attaccante registra il cifrato del measurement di una VM autentica e lo riproduce al posto di quello di una VM modificata: il processore di sicurezza AMD attesta come autentica la VM modificata~\cite{battering-ram}.
+
+Intel e AMD, informati nel febbraio 2025, hanno dichiarato gli attacchi fisici alla DRAM fuori dal modello di minaccia~\cite{battering-ram}.
+Secondo gli autori un interposer che si attiva solo a runtime non si corregge con un aggiornamento software o firmware.
+Le DDR5 non sono vulnerabili a questa scheda, ma il difetto di fondo resta: la cifratura non garantisce la \emph{freschezza}, cioè che il dato letto sia l'ultimo scritto e non una copia più vecchia rimessa al suo posto~\cite{battering-ram}.
 
 \subsection{WireTap}
 \label{sec:wiretap}
@@ -34,3 +107,6 @@
 
 \subsection{Cosa ci insegnano i casi}
 % TODO Persona 4/5: chiudere insieme dopo la stesura di 4.3-4.4.
+La correzione di BadRAM ha chiuso un modo di creare alias, non il problema: Battering RAM ha ottenuto lo stesso effetto attivandosi dopo i controlli.
+La causa è architetturale: finché la cifratura resta deterministica e senza freschezza, chi controlla il bus può riprodurre blocchi vecchi senza che il processore se ne accorga.
+Intanto il costo dell'attacco è sceso a qualche decina di dollari.
