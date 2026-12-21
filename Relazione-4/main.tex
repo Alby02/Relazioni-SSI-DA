@@ -1,0 +1,50 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\graphicspath{{images/}}
+
+\title{Sicurezza del logging nel cloud: fiducia nella telemetria, minacce ed evasione dei controlli}
+\author{
+    \textbf{Team:} \\
+    Zero Day Zero Voglia\\
+    \\
+    \textbf{Autori:} \\
+    Alberto Montrucchio s360540 \quad Andrea Lanzetti s358021\\
+    Rizzo Gabriele s352512 \quad Kiara Kapllani s348966 \\
+    Daniele Manetti s364096 \quad Alessandro Barbieri s364188
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\input{chapters/01_introduzione}
+\input{chapters/02_logging_cloud}
+\input{chapters/03_minacce_logging}
+\input{chapters/04_intrusion_detection_casi_reali}
+\input{chapters/05_pentest_protezione}
+\input{chapters/06_conclusioni}
+
+\printbibliography[heading=bibintoc,title={Bibliografia e sitografia}]
+
+\input{chapters/07_appendice_genai}
+
+\end{document}

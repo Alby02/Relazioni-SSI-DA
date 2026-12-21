@@ -1,0 +1,20 @@
+\section{Introduzione}
+\label{sec:introduzione}
+
+Ogni operazione eseguita in un sistema informatico, come un accesso, la modifica di un permesso o la creazione di una macchina virtuale, può generare un \emph{log}, cioè una registrazione cronologica dell'evento~\cite{nist-sp-800-92}. L'insieme di log, metriche e tracce raccolte da un'infrastruttura forma la sua \emph{telemetria}, che in sicurezza informatica serve per rilevare intrusioni, ricostruire gli incidenti e verificare la conformità normativa~\cite{nist-sp-800-92}.
+
+\subsection{Il ruolo dei log nella sicurezza cloud}
+\label{subsec:ruolo-log-cloud}
+
+Nel cloud il perimetro fisico di rete e server non esiste più: le risorse vengono create, modificate ed eliminate tramite chiamate API in pochi secondi, spesso con un ciclo di vita breve come nel caso di container e funzioni \emph{serverless}~\cite{cisa-cloud-tra}. Quando una risorsa viene spenta, i log centralizzati restano spesso l'unica traccia utile per capire cosa sia successo~\cite{cisa-cloud-tra}.
+
+Per orientarsi conviene distinguere tra \emph{control plane}, usato per gestire identità, permessi e risorse, e \emph{data plane}, dove i dati applicativi vengono letti o elaborati. I servizi di \emph{audit logging} dei provider tracciano soprattutto il control plane, mentre la visibilità sul data plane richiede spesso configurazioni e costi aggiuntivi. Questi flussi vengono poi inviati a strumenti come i \emph{SIEM} (\emph{Security Information and Event Management}) per individuare attività sospette~\cite{nist-sp-800-92,cisa-cloud-tra}.
+
+\subsection{Il problema della fiducia nella telemetria}
+\label{subsec:fiducia-telemetria}
+
+Senza log affidabili, un'organizzazione nel cloud fatica ad accorgersi di cosa succede nei propri sistemi. Eppure ci si fida spesso della telemetria dando per scontato che sia completa e integra, ma nella pratica questa fiducia ha due limiti.
+
+Il primo dipende dal modello di responsabilità condivisa: il cliente dipende da ciò che il provider registra di default, dal livello di dettaglio, dai ritardi di consegna e da eventuali piani a pagamento~\cite{cisa-cloud-tra}. Il caso Storm-0558 in Microsoft Exchange Online, analizzato dal \emph{Cyber Safety Review Board}, ha mostrato come l'assenza di log adeguati attivi di default possa impedire alle vittime di accorgersi di un'intrusione~\cite{csrb-storm-0558}.
+
+Il secondo riguarda gli attaccanti: chi ottiene privilegi sufficienti può disattivare i log, alterare i filtri o agire in aree non monitorate per nascondere le proprie tracce~\cite{mitre-t1562-008}. L'assenza di allarmi non significa quindi assenza di attacchi. Questa relazione analizza i principali servizi di logging cloud, le tecniche con cui la visibilità viene compromessa, i limiti del rilevamento nei casi reali e le strategie per rendere la telemetria davvero affidabile.
