@@ -1,11 +1,119 @@
+
 \section{Minacce ai sistemi di logging}
-\label{sec:minacce-logging}
 
 \subsection{Come un attaccante può compromettere la visibilità}
-\label{subsec:compromissione-visibilita}
+
+Negli ambienti cloud, i sistemi di logging sono fondamentali per 
+controllare le attività svolte sulle risorse e individuare eventuali 
+comportamenti sospetti. Proprio per questo rappresentano un 
+obiettivo interessante per gli attaccanti: compromettere la 
+raccolta degli eventi permette di ridurre la visibilità delle 
+proprie attività e rendere più difficile individuare un'intrusione.
+
+Una delle modalità più comuni consiste nell'ottenere accesso 
+a un account dotato di privilegi amministrativi, attraverso il 
+furto di credenziali, la compromissione di un'identità o 
+l'abuso di autorizzazioni eccessive. 
+In questo modo, l'attaccante può intervenire non soltanto sulle 
+risorse cloud, ma anche sugli strumenti utilizzati per monitorarle. 
+I sistemi di gestione delle autorizzazioni, come AWS 
+IAM e Google Cloud IAM, determinano infatti quali utenti possono 
+amministrare e modificare le risorse di logging 
+\cite{aws_iam_cloudtrail,gcp_iam_logging}.
+
+Il problema è particolarmente rilevante perché la gestione 
+delle risorse e quella dei sistemi di monitoraggio avvengono spesso 
+attraverso lo stesso piano di controllo 
+(\textit{control plane}). Un'identità compromessa con privilegi 
+elevati potrebbe quindi modificare le configurazioni di auditing, 
+interrompere la raccolta degli eventi o cambiare le destinazioni 
+verso cui vengono inviati i log.
+
+Queste attività sono riconosciute anche dal framework 
+MITRE ATT\&CK, che identifica la tecnica 
+\textit{T1685.002 -- Disable or Modify Cloud Log}, 
+relativa alla disattivazione o modifica dei sistemi di registrazione 
+cloud \cite{mitre_cloud_log}.
 
 \subsection{Tecniche di disattivazione, alterazione ed evasione dei log}
-\label{subsec:tecniche-evasione}
+
+Le modalità con cui un attaccante può compromettere i sistemi di 
+logging possono essere suddivise in tre categorie principali.
+
+\paragraph{Disattivazione del logging:}
+Consiste nell'interrompere la registrazione degli eventi, 
+impedendo la raccolta di nuove informazioni. 
+In AWS, ad esempio, CloudTrail permette di arrestare un trail 
+attraverso l'operazione \texttt{StopLogging}. 
+Un attaccante con le autorizzazioni necessarie potrebbe quindi 
+interrompere il monitoraggio delle attività associate a quel 
+trail \cite{aws_stop_logging,mitre_cloud_log}.
+
+\paragraph{Alterazione dei log:}
+Consiste nella modifica o eliminazione delle registrazioni esistenti 
+oppure delle configurazioni che ne regolano la raccolta. 
+Un attaccante potrebbe, ad esempio, modificare le destinazioni di 
+esportazione, intervenire sulle policy di conservazione o 
+introdurre filtri che escludano determinati eventi. 
+In Google Cloud, la modifica dei \textit{log sink} può influenzare 
+quali registrazioni vengono inoltrate verso specifiche destinazioni, 
+anche attraverso l'utilizzo di filtri di inclusione ed esclusione 
+\cite{gcp_log_sinks,gcp_iam_logging}.
+
+\paragraph{Evasione della registrazione (\textit{logging evasion}):}
+Consiste nello sfruttare lacune nella configurazione per eseguire 
+attività senza generare le registrazioni attese. 
+Un esempio riguarda Google Cloud, dove gli audit log di tipo 
+\textit{Data Access} sono generalmente disabilitati per 
+impostazione predefinita, mentre quelli di tipo 
+\textit{Admin Activity} sono sempre attivi e non possono essere 
+disabilitati. Analogamente, in Azure alcune tipologie di 
+\textit{resource log} richiedono una configurazione specifica per 
+essere raccolte. Di conseguenza, se il monitoraggio non è configurato 
+correttamente, determinate operazioni potrebbero non essere visibili agli 
+strumenti di sicurezza 
+\cite{gcp_audit_logs,azure_activity_log,azure_diagnostic_settings}.
 
 \subsection{Impatti sulla sicurezza e sul rilevamento degli attacchi}
-\label{subsec:impatti-logging}
+
+La compromissione dei sistemi di logging può avere conseguenze 
+significative sulla sicurezza dell'intero ambiente cloud.
+
+Il primo impatto è la \textbf{perdita di visibilità}: 
+se la registrazione degli eventi viene interrotta o modificata, 
+alcune attività malevole potrebbero non essere individuate tempestivamente. 
+Questo può consentire all'attaccante di proseguire le proprie operazioni 
+senza generare gli allarmi previsti.
+
+Un secondo problema riguarda la \textbf{ricostruzione degli incidenti}: 
+I log sono fondamentali per determinare quali account siano stati utilizzati, 
+quali risorse siano state coinvolte e quali modifiche siano state 
+effettuate. Se le registrazioni sono state cancellate o alterate, 
+diventa più difficile ricostruire la dinamica dell'attacco e valutarne 
+l'impatto. La documentazione AWS, ad esempio, evidenzia l'importanza 
+della validazione dei log nelle attività di analisi forense e 
+verifica degli eventi \cite{aws_log_integrity}.
+
+La compromissione influenza anche l'efficacia dei sistemi di Intrusion 
+Detection, che dipendono dalla completezza e dall'affidabilità degli 
+eventi analizzati. Anche un sistema di rilevamento correttamente progettato 
+può non individuare un attacco se le informazioni ricevute sono 
+incomplete. Le tecniche di disattivazione e modifica dei log sono 
+infatti considerate da MITRE ATT\&CK un modo per ridurre la 
+visibilità delle attività malevole e ostacolare il rilevamento 
+\cite{mitre_cloud_log}.
+
+Per ridurre questi rischi, i provider offrono alcune funzionalità di protezione. 
+AWS CloudTrail, ad esempio, permette di verificare l'integrità dei file 
+di log attraverso hash SHA-256 e firme digitali RSA, 
+rilevando eventuali modifiche o cancellazioni successive alla 
+loro consegna. Tuttavia, queste funzionalità non impediscono che 
+alcuni eventi non vengano registrati fin dall'inizio 
+\cite{aws_log_integrity}.
+
+In conclusione, la compromissione dei sistemi di logging evidenzia un 
+limite fondamentale della sicurezza cloud: non è sufficiente disporre 
+di strumenti capaci di rilevare comportamenti sospetti se le 
+informazioni sulle quali operano possono essere incomplete o 
+manipolate. L'affidabilità dei log deve quindi essere considerata un 
+requisito di sicurezza, e non una proprietà automaticamente garantita dal provider.
