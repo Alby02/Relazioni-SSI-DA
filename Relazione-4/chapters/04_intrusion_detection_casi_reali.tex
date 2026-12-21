@@ -1,8 +1,26 @@
-\section{Intrusion Detection e casi reali}
-\label{sec:ids-casi-reali}
+\subsection{Principi di Intrusion Detection nel cloud}
+\label{subsec:intrusion-detection-principi}
 
-\subsection{Quali eventi e anomalie permettono di rilevare un attacco}
-\label{subsec:eventi-anomalie}
+L'Intrusion Detection è il processo di monitoraggio e analisi degli eventi che si verificano all'interno di un sistema informatico o di una rete, al fine di individuare potenziali segnali di violazioni della sicurezza o minacce.
+Questo processo può essere svolto automaticamente da software specializzati definiti Intrusion Detection System (IDS).
+Quando al rilevamento delle minacce si affianca la necessità di contrastarle in tempo reale, si ricorre agli Intrusion Prevention System (IPS), stumenti che estendono le capacità di rilevamento degli IDS integrando funzionalità di prevenzione e blocco delle attività potenzialmente malevole.
+[https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-94.pdf?]
+
+Per il rilevamento automatico delle minacce ci sono principalmente due approcci: il rilevamento basato su firme e il rilevamento basato su anomalie.
+Il primo si basa sul confronto degli eventi osservati con schemi associati a minacce conosciute, 
+mentre il secondo analizza il comportamento abituale di sistemi e utenti per individuare eventuali deviazioni potenzialmente malevole.
+Il monitoraggio di tali attività si avvale dei log, nei quali vengono registrati gli eventi che consentono di ricostruire le operazioni effettuate dai soggetti coinvolti e riconoscerne eventuali comportamenti sospetti.
+[https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-94.pdf?]
+
+\section{Eventi e indicatori di compromissione}
+\label{sec:eventi-indicatori}
+Per comprendere quali attività possano indicare una potenziale intrusione negli ambienti cloud, è utile considerare gli eventi e le anomalie individuati dagli enti di sicurezza informatica e dai principali cloud provider.
+
+In un documento pubblicato dalla NSA (National Security Agency) vengono individuati diversi eventi rilevanti per la sicurezza, tra cui modifiche ai database, tentativi di accesso non autorizzato alle risorse e variazioni nelle policy di accesso.
+
+Particolare attenzione viene rivolta anche alle modalità di autenticazione e accesso degli utenti. Microsoft, ad esempio, individua tra le possibili anomalie il cosiddetto \textit{impossible travel}, caratterizzato da attività dello stesso account provenienti da località geografiche incompatibili con i tempi di spostamento, 
+e l'utilizzo di indirizzi IP anonimizzati attraverso VPN o la rete Tor, che permette di mascherare l'indirizzo IP originale usando nodi intermedi. [https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks?]
+Questi sospetti di compromissione possono essere approfonditi attraverso l'analisi dei log, al fine di accertare se si sia effettivamente verificata un'intrusione. Un esempio è dato da AWS, che permette di rilevare l'utilizzo di chiavi di accesso precedentemente segnalate come potenzialmente compromesse e ricostruire le operazioni effettuate mediante esse per verificarne la legittimità.
 
 \subsection{Limiti del rilevamento in presenza di log incompleti o compromessi}
 \label{subsec:limiti-rilevamento}

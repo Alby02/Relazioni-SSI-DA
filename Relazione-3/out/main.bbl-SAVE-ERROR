@@ -1,0 +1,502 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{ccc-outreach}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=ca4d75d9144311bd4b0b75d2d0e94c97}{%
+           family={{Confidential Computing Consortium}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Confidential Computing Consortium}%
+      }
+      \strng{namehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{bibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorbibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authornamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{title}{Confidential Computing: Hardware-Based Trusted Execution for Applications and Data}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf
+      \endverb
+      \verb{url}
+      \verb https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf
+      \endverb
+    \endentry
+    \entry{intel-tdx-support}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b7f0fb90e404efb48f8a85a517dec3c9}{%
+           family={{Intel Corporation}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{bibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorbibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authornamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Intel Trust Domain Extensions (Intel TDX)}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.intel.com/content/www/us/en/support/articles/000097227.html
+      \endverb
+      \verb{url}
+      \verb https://www.intel.com/content/www/us/en/support/articles/000097227.html
+      \endverb
+    \endentry
+    \entry{ccc-technical-analysis}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=ca4d75d9144311bd4b0b75d2d0e94c97}{%
+           family={{Confidential Computing Consortium}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Confidential Computing Consortium}%
+      }
+      \strng{namehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{bibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorbibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authornamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{title}{A Technical Analysis of Confidential Computing}
+      \field{type}{Versione 1.3}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC-A-Technical-Analysis-of-Confidential-Computing-v1.3_unlocked.pdf
+      \endverb
+      \verb{url}
+      \verb https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC-A-Technical-Analysis-of-Confidential-Computing-v1.3_unlocked.pdf
+      \endverb
+    \endentry
+    \entry{amd-sev-snp-kaplan}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=9aa60a0635fc104c28dda319ab8cca3d}{%
+           family={Kaplan},
+           familyi={K\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{fullhash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{fullhashraw}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{bibnamehash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{authorbibnamehash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{authornamehash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{authorfullhash}{9aa60a0635fc104c28dda319ab8cca3d}
+      \strng{authorfullhashraw}{9aa60a0635fc104c28dda319ab8cca3d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM Queue}
+      \field{title}{Hardware VM Isolation in the Cloud}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://queue.acm.org/detail.cfm?id=3623392
+      \endverb
+      \verb{url}
+      \verb https://queue.acm.org/detail.cfm?id=3623392
+      \endverb
+    \endentry
+    \entry{edps-techsonar}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=70f4801891af977d8f36ab5020f35d9e}{%
+           family={{European Data Protection Supervisor (EDPS)}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{fullhash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{fullhashraw}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{bibnamehash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{authorbibnamehash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{authornamehash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{authorfullhash}{70f4801891af977d8f36ab5020f35d9e}
+      \strng{authorfullhashraw}{70f4801891af977d8f36ab5020f35d9e}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{TechSonar: Confidential computing}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.edps.europa.eu/data-protection/technology-monitoring/techsonar/confidential-computing
+      \endverb
+      \verb{url}
+      \verb https://www.edps.europa.eu/data-protection/technology-monitoring/techsonar/confidential-computing
+      \endverb
+    \endentry
+    \entry{intel-sa-2025-10-28}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b7f0fb90e404efb48f8a85a517dec3c9}{%
+           family={{Intel Corporation}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{bibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorbibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authornamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \field{extraname}{2}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{month}{10}
+      \field{title}{Intel Security Announcement INTEL-2025-10-28-001}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://intel.com/content/www/us/en/security-center/announcement/intel-security-announcement-2025-10-28-001.html
+      \endverb
+      \verb{url}
+      \verb https://intel.com/content/www/us/en/security-center/announcement/intel-security-announcement-2025-10-28-001.html
+      \endverb
+    \endentry
+    \entry{amd-sb-3040}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ec549314e642f60d59af16514cec0835}{%
+           family={{Advanced Micro Devices (AMD)}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{ec549314e642f60d59af16514cec0835}
+      \strng{fullhash}{ec549314e642f60d59af16514cec0835}
+      \strng{fullhashraw}{ec549314e642f60d59af16514cec0835}
+      \strng{bibnamehash}{ec549314e642f60d59af16514cec0835}
+      \strng{authorbibnamehash}{ec549314e642f60d59af16514cec0835}
+      \strng{authornamehash}{ec549314e642f60d59af16514cec0835}
+      \strng{authorfullhash}{ec549314e642f60d59af16514cec0835}
+      \strng{authorfullhashraw}{ec549314e642f60d59af16514cec0835}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{month}{10}
+      \field{title}{Compromising Trusted Execution Environments through DDR5 Memory Bus Interposition}
+      \field{type}{AMD-SB-3040}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.amd.com/en/resources/product-security/bulletin/amd-sb-3040.html
+      \endverb
+      \verb{url}
+      \verb https://www.amd.com/en/resources/product-security/bulletin/amd-sb-3040.html
+      \endverb
+    \endentry
+    \entry{anssi-coco}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=4c13de1b2831555c6563462e5de6942d}{%
+           family={{ANSSI}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Agence nationale de la sécurité des systèmes d'information}%
+      }
+      \strng{namehash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{fullhash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{fullhashraw}{4c13de1b2831555c6563462e5de6942d}
+      \strng{bibnamehash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{authorbibnamehash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{authornamehash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{authorfullhash}{4c13de1b2831555c6563462e5de6942d}
+      \strng{authorfullhashraw}{4c13de1b2831555c6563462e5de6942d}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{17}
+      \field{month}{10}
+      \field{title}{Technical Position Paper on Confidential Computing}
+      \field{urlday}{28}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing
+      \endverb
+      \verb{url}
+      \verb https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing
+      \endverb
+    \endentry
+    \entry{google-attestation}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=57f3af2a3d1051c172ab3c3db7d5409d}{%
+           family={{Google Cloud}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{fullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{fullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{bibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorbibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authornamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorfullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorfullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Remote Attestation Overview}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/attestation-overview
+      \endverb
+      \verb{url}
+      \verb https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/attestation-overview
+      \endverb
+    \endentry
+    \entry{ccc-attestation}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ca4d75d9144311bd4b0b75d2d0e94c97}{%
+           family={{Confidential Computing Consortium}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{fullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{bibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorbibnamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authornamehash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhash}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \strng{authorfullhashraw}{ca4d75d9144311bd4b0b75d2d0e94c97}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{6}
+      \field{month}{4}
+      \field{title}{Why is Attestation Required for Confidential Computing?}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://confidentialcomputing.io/2023/04/06/why-is-attestation-required-for-confidential-computing/
+      \endverb
+      \verb{url}
+      \verb https://confidentialcomputing.io/2023/04/06/why-is-attestation-required-for-confidential-computing/
+      \endverb
+    \endentry
+    \entry{amd-snp-attestation}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=50223c62dee7675ba8f24e625d026c27}{%
+           family={Powell},
+           familyi={P\bibinitperiod},
+           given={Jeremy},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {AMD}%
+      }
+      \strng{namehash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{fullhash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{fullhashraw}{50223c62dee7675ba8f24e625d026c27}
+      \strng{bibnamehash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{authorbibnamehash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{authornamehash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{authorfullhash}{50223c62dee7675ba8f24e625d026c27}
+      \strng{authorfullhashraw}{50223c62dee7675ba8f24e625d026c27}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{note}{Linux Security Summit Europe}
+      \field{title}{AMD SEV-SNP Attestation: Establishing Trust in Guests}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.amd.com/content/dam/amd/en/documents/developer/lss-snp-attestation.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.amd.com/content/dam/amd/en/documents/developer/lss-snp-attestation.pdf
+      \endverb
+    \endentry
+    \entry{intel-tdx-attestation}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b7f0fb90e404efb48f8a85a517dec3c9}{%
+           family={{Intel Corporation}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{fullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{bibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorbibnamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authornamehash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhash}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \strng{authorfullhashraw}{b7f0fb90e404efb48f8a85a517dec3c9}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Intel TDX Enabling Guide: Host OS Setup}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/05/host_os_setup/
+      \endverb
+      \verb{url}
+      \verb https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/05/host_os_setup/
+      \endverb
+    \endentry
+    \entry{tee-fail}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=b62f1ae34b08b18f5ebc59d14c550afc}{%
+           family={Chuang},
+           familyi={C\bibinitperiod},
+           given={Jalen},
+           giveni={J\bibinitperiod}}}%
+        {{hash=278dc13a91037a5d9eb14ed437b1d552}{%
+           family={Seto},
+           familyi={S\bibinitperiod},
+           given={Alex},
+           giveni={A\bibinitperiod}}}%
+        {{hash=610c59b8627e765e1706307a51aeb50e}{%
+           family={Berrios},
+           familyi={B\bibinitperiod},
+           given={Nicolas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=c26e4f73718c3a969473a87498652ecb}{%
+           family={Schaik},
+           familyi={S\bibinitperiod},
+           given={Stephan},
+           giveni={S\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+        {{hash=7ab2d7bfef21c5a12cb1d274571c1d83}{%
+           family={Garman},
+           familyi={G\bibinitperiod},
+           given={Christina},
+           giveni={C\bibinitperiod}}}%
+        {{hash=9b8ddec78ab1bf52f758858ca3928a61}{%
+           family={Genkin},
+           familyi={G\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE Computer Society}%
+      }
+      \strng{namehash}{9d0bd13ef2a0aa2e6fc1c1705ff44e44}
+      \strng{fullhash}{0e949e6d0aede1950b3cb68c000b26f8}
+      \strng{fullhashraw}{0e949e6d0aede1950b3cb68c000b26f8}
+      \strng{bibnamehash}{9d0bd13ef2a0aa2e6fc1c1705ff44e44}
+      \strng{authorbibnamehash}{9d0bd13ef2a0aa2e6fc1c1705ff44e44}
+      \strng{authornamehash}{9d0bd13ef2a0aa2e6fc1c1705ff44e44}
+      \strng{authorfullhash}{0e949e6d0aede1950b3cb68c000b26f8}
+      \strng{authorfullhashraw}{0e949e6d0aede1950b3cb68c000b26f8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{47th IEEE Symposium on Security and Privacy}
+      \field{title}{TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus Interposition}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tee.fail/files/paper.pdf
+      \endverb
+      \verb{url}
+      \verb https://tee.fail/files/paper.pdf
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
