@@ -4,38 +4,41 @@
 
 L'Intrusion Detection è il processo di monitoraggio e analisi degli eventi che si verificano all'interno di un sistema informatico o di una rete, al fine di individuare potenziali segnali di violazioni della sicurezza o minacce.
 Questo processo può essere svolto automaticamente da software specializzati definiti Intrusion Detection System (IDS).
-Quando al rilevamento delle minacce si affianca la necessità di contrastarle in tempo reale, si ricorre agli Intrusion Prevention System (IPS), strumenti che estendono le capacità di rilevamento degli IDS integrando funzionalità di prevenzione e blocco delle attività potenzialmente malevole. \cite{nist-sp-800-94}
+Quando al rilevamento delle minacce si affianca la necessità di contrastarle in tempo reale, si ricorre agli Intrusion Prevention System (IPS), strumenti che estendono le capacità di rilevamento degli IDS integrando funzionalità di prevenzione e blocco delle attività potenzialmente malevole~\cite{nist-sp-800-94}.
 
 Tra i principali approcci al rilevamento automatico delle minacce rientrano il rilevamento basato su firme e il rilevamento basato su anomalie.
 Il primo si basa sul confronto degli eventi osservati con schemi associati a minacce conosciute, 
 mentre il secondo analizza il comportamento abituale di sistemi e utenti per individuare eventuali deviazioni potenzialmente malevole.
-Il monitoraggio di tali attività si avvale dei log, nei quali vengono registrati gli eventi che consentono di ricostruire le operazioni effettuate dai soggetti coinvolti e riconoscere eventuali comportamenti sospetti.
-\cite{nist-sp-800-94}
+Il monitoraggio di tali attività si avvale dei log, nei quali vengono registrati gli eventi che consentono di ricostruire le operazioni effettuate dai soggetti coinvolti e riconoscere eventuali comportamenti sospetti~\cite{nist-sp-800-94}.
 
 \subsection{Eventi e indicatori di compromissione}
 \label{sec:eventi-indicatori}
 Per comprendere quali attività possano indicare una potenziale intrusione negli ambienti cloud, è utile considerare gli eventi e le anomalie individuati dagli enti di sicurezza informatica e dai principali cloud provider.
 
-In un documento pubblicato dalla NSA (National Security Agency) vengono elencati diversi eventi rilevanti per la sicurezza, tra cui modifiche ai database, tentativi di accesso non autorizzato alle risorse e variazioni nelle policy di accesso. \cite{nsa-cloud-logs}
+In un documento pubblicato dalla NSA (National Security Agency) vengono elencati diversi eventi rilevanti per la sicurezza, tra cui modifiche ai database, tentativi di accesso non autorizzato alle risorse e variazioni nelle policy di accesso~\cite{nsa-cloud-logs}.
 
-Particolare attenzione viene rivolta anche alle modalità di autenticazione e accesso degli utenti. Microsoft, ad esempio, individua tra le possibili anomalie il cosiddetto \textit{impossible travel}, caratterizzato da attività dello stesso account provenienti da località geografiche incompatibili con i tempi di spostamento, e l'utilizzo di indirizzi IP anonimizzati attraverso VPN o la rete Tor, che permette di mascherare l'indirizzo IP di origine usando nodi intermedi. \cite{entra_risk_detections}
-Il monitoraggio si estende anche alle operazioni effettuate a seguito dell'accesso, come la consultazione di quantità insolitamente elevate di dati sensibili o la disattivazione dei servizi di logging, che potrebbero indicare rispettivamente tentativi di esfiltrazione di dati o di occultamento di attività malevole. \cite{entra_risk_detections,aws_guardduty_iam}
-Questi sospetti di compromissione possono essere approfonditi attraverso l'analisi dei log, al fine di accertare se si sia effettivamente verificata un'intrusione. Un esempio è dato da AWS, che permette di rilevare l'utilizzo di chiavi di accesso precedentemente segnalate come potenzialmente compromesse e ricostruire le operazioni effettuate mediante esse, facilitando la verifica della loro legittimità. 
-\cite{aws_guardduty_iam}
+Particolare attenzione viene rivolta anche alle modalità di autenticazione e accesso degli utenti. Microsoft, ad esempio, individua tra le possibili anomalie il cosiddetto \textit{impossible travel}, caratterizzato da attività dello stesso account provenienti da località geografiche incompatibili con i tempi di spostamento, e l'utilizzo di indirizzi IP anonimizzati attraverso VPN o la rete Tor, che permette di mascherare l'indirizzo IP di origine usando nodi intermedi~\cite{entra_risk_detections}.
+Il monitoraggio si estende anche alle operazioni effettuate a seguito dell'accesso, come la consultazione di quantità insolitamente elevate di dati sensibili o la disattivazione dei servizi di logging, che potrebbero indicare rispettivamente tentativi di esfiltrazione di dati o di occultamento di attività malevole~\cite{entra_risk_detections,aws_guardduty_iam}.
+Questi sospetti di compromissione possono essere approfonditi attraverso l'analisi dei log, al fine di accertare se si sia effettivamente verificata un'intrusione. Un esempio è dato da AWS, che permette di rilevare l'utilizzo di chiavi di accesso precedentemente segnalate come potenzialmente compromesse e ricostruire le operazioni effettuate mediante esse, facilitando la verifica della loro legittimità~\cite{aws_guardduty_iam}.
 
 \subsection{Limiti del rilevamento in presenza di log incompleti o compromessi}
 \label{subsec:limiti-rilevamento}
 
 Come mostrato precedentemente, l'efficacia del rilevamento delle intrusioni dipende anche dai log e quindi dalla loro completezza e integrità.
 Configurazioni inadeguate o la disattivazione intenzionale dei servizi di logging possono comportare una perdita di informazioni necessarie al rilevamento e alla ricostruzione degli eventi, aumentando il rischio di falsi negativi.
-A ciò si aggiunge la possibilità che un attaccante alteri le informazioni in essi registrate attraverso le tecniche illustrate nel capitolo 3, al fine di eludere il rilevamento, amplificando il potenziale impatto dell'attacco. 
+A ciò si aggiunge la possibilità che un attaccante alteri le informazioni in essi registrate attraverso le tecniche illustrate nella Sezione~\ref{sec:minacce-logging}, al fine di eludere il rilevamento, amplificando il potenziale impatto dell'attacco. 
 
 \subsection{Il caso Storm-0558 e altri esempi documentati}
 \label{subsec:storm-0558}
 Uno degli esempi più significativi dell'importanza dei log nel rilevamento delle intrusioni è rappresentato dal caso Storm-0558. 
 Nel 2023, un gruppo di attaccanti riconducibile alla Cina, noto come Storm-0558, riuscì ad accedere a diversi account Microsoft Exchange Online mediante token di autenticazione contraffatti.
 L'intrusione venne individuata dal Dipartimento di Stato statunitense grazie all'analisi di log dettagliati, all'epoca disponibili esclusivamente attraverso una licenza premium. 
-Il caso evidenzia come l'accesso a log avanzati possa influenzare la capacità di rilevamento, penalizzando le organizzazioni con minori risorse economiche. \cite{csrb-storm-0558}
+Il caso evidenzia come l'accesso a log avanzati possa influenzare la capacità di rilevamento, penalizzando le organizzazioni con minori risorse economiche~\cite{csrb-storm-0558}.
+
+Se in Storm-0558 i log dettagliati mancavano a chi non li pagava, nel caso di APT29 sono stati gli attaccanti a eliminarli.
+Nel 2022 Mandiant ha documentato che il gruppo, dopo aver compromesso un ambiente Microsoft 365, disattivava Purview Audit sugli account presi di mira e solo dopo passava alla raccolta delle email. 
+Questa funzione, inclusa nelle licenze E5 e in alcuni componenti aggiuntivi, registra ogni accesso ai messaggi con utente, data e ora e indirizzo IP: una volta disattivata, l'organizzazione non può più confermare quali caselle siano state colpite e quando~\cite{mandiant-apt29}. 
+È un esempio concreto della tecnica di disattivazione descritta nella Sezione~\ref{sec:minacce-logging}: i log non sono solo uno strumento di difesa, ma un bersaglio da neutralizzare prima dell'attacco vero e proprio.
 
 L'analisi delle intrusioni può inoltre contribuire al miglioramento collettivo delle strategie di rilevamento, come dimostrato dalla campagna UNC5537 del 2024, durante la quale vennero utilizzate credenziali precedentemente sottratte per accedere alle istanze Snowflake di diverse organizzazioni ed esfiltrare dati.
-A seguito dell'incidente, Mandiant pubblicò una guida per individuare attività malevole attraverso l'analisi della cronologia degli accessi e delle operazioni effettuate sui database, fornendo alle organizzazioni indicazioni utili per rafforzare le proprie capacità di rilevamento. \cite{mandiant-unc5537}
+A seguito dell'incidente, Mandiant pubblicò una guida per individuare attività malevole attraverso l'analisi della cronologia degli accessi e delle operazioni effettuate sui database, fornendo alle organizzazioni indicazioni utili per rafforzare le proprie capacità di rilevamento~\cite{mandiant-unc5537}.
