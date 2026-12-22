@@ -1,2 +1,8 @@
 \section{Conclusioni e discussione critica}
 \label{sec:conclusioni}
+
+Nel cloud i log sono spesso l'unica traccia utile per capire cosa sia successo, ma non sono un dato neutro. Ciò che viene registrato dipende da scelte del provider e del cliente, e i log stessi sono risorse che un attaccante con privilegi sufficienti può disattivare, alterare o aggirare sfruttando le lacune di configurazione. L'assenza di allarmi, quindi, non dimostra l'assenza di attacchi.
+
+Le contromisure esistono, come il logging centralizzato a livello di organizzazione, l'archiviazione non modificabile e la validazione di integrità, ma nessuna è definitiva: spostano il rischio sugli account con i privilegi più alti e non proteggono gli eventi che non vengono registrati. Il caso Storm-0558 mostra inoltre che la visibilità può dipendere da ciò che il cliente paga.
+
+Per questo il rilevamento va verificato, non presupposto: simulare in modo controllato le tecniche di attacco è l'unico modo per sapere se un allarme scatta davvero, almeno per le tecniche provate.
