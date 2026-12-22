@@ -1,9 +1,64 @@
 \section{Logging e monitoraggio negli ambienti cloud}
 \label{sec:logging-cloud}
 
+Prima di chiedersi come un attaccante possa nascondersi, bisogna sapere cosa si vede in condizioni normali. In un ambiente cloud la risposta dipende da tre fattori: cosa registra il provider, cosa attiva il cliente e cosa è disposto a pagare~\cite{cisa-cloud-tra}.
+
 \subsection{Principali servizi: AWS CloudTrail, Google Cloud Audit Logs e Azure Monitor}
 \label{subsec:servizi-cloud}
+
+I tre principali provider usano nomi diversi, ma seguono la stessa logica: le operazioni amministrative sono registrate di default, mentre gli accessi ai dati vanno quasi sempre attivati dal cliente. La Tabella~\ref{tab:confronto-logging-cloud} riassume le differenze.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{2.6cm}|p{3.9cm}|p{3.9cm}|p{3.9cm}|}
+\hline
+ &
+\raggedright\textbf{AWS CloudTrail} &
+\raggedright\textbf{Google Cloud Audit Logs} &
+\raggedright\textbf{Azure Monitor} \tabularnewline
+\hline
+\raggedright\textbf{Control plane} &
+\raggedright \emph{Management events}: attivi &
+\raggedright \emph{Admin Activity}: sempre attivi, non disattivabili &
+\raggedright \emph{Activity Log}: attivo, in genere senza le letture \tabularnewline
+\hline
+\raggedright\textbf{Data plane} &
+\raggedright \emph{Data events}: disattivi, a pagamento &
+\raggedright \emph{Data Access}: disattivi, tranne che per BigQuery &
+\raggedright \emph{Resource logs}: non raccolti \tabularnewline
+\hline
+\raggedright\textbf{Conservazione} &
+\raggedright 90 giorni (\emph{Event History}) &
+\raggedright 400 giorni (\emph{Admin Activity}) &
+\raggedright 90 giorni (\emph{Activity Log}) \tabularnewline
+\hline
+\raggedright\textbf{Esportazione} &
+\raggedright \emph{Trail} (S3, CloudWatch, EventBridge) &
+\raggedright \emph{Log sink} (Cloud Storage, BigQuery, Pub/Sub) &
+\raggedright \emph{Diagnostic settings} (Log Analytics, Storage, Event Hubs) \tabularnewline
+\hline
+\end{tabular}
+\caption{Configurazione predefinita dei servizi di audit logging nei tre principali provider~\cite{aws_cloudtrail_concepts,gcp_audit_logs,azure_activity_log}.}
+\label{tab:confronto-logging-cloud}
+\end{table}
+
+In AWS, per esempio, la creazione di un bucket S3 viene registrata subito, mentre la lettura di un file al suo interno (\texttt{GetObject}) compare solo se il cliente ha attivato i \emph{data events}~\cite{aws_cloudtrail_data_events}. In Azure lo stesso vale per la lettura di un segreto da Key Vault, che richiede i \emph{resource logs}~\cite{azure_resource_logs}. Google Cloud si distingue invece sul control plane: i log \emph{Admin Activity} non possono essere disattivati nemmeno da un amministratore e restano conservati per 400 giorni~\cite{gcp_audit_logs,gcp_logging_buckets}, garantendo sempre una traccia delle modifiche alle risorse.
+
+Anche l'esportazione, tramite \emph{trail}, \emph{log sink} o \emph{diagnostic settings}~\cite{aws_cloudtrail_concepts,gcp_log_sinks,azure_diagnostic_settings}, è una scelta del cliente. Serve a conservare i log oltre i limiti predefiniti e a inviarli a un SIEM, dove si possono correlare eventi provenienti da account e servizi diversi. Senza questo passaggio i log esistono, ma restano frammentati e raramente vengono analizzati in modo sistematico.
 
 \subsection{Visibilità, configurazione e limiti del logging}
 \label{subsec:visibilita-limiti}
 
+Con le impostazioni predefinite, quindi, un attaccante che copia dati da uno storage può non lasciare tracce nei log di audit. Attivare tutto non è una soluzione immediata, perché restano altri limiti:
+
+\begin{itemize}
+    \item \textbf{Costi, licenze e rumore:} i log del data plane sono voluminosi e si pagano, e alcuni segnali sono riservati alle licenze superiori, come mostra il caso Storm-0558 (Sezione~\ref{subsec:storm-0558})~\cite{csrb-storm-0558}. Raccogliere troppi eventi, inoltre, rende più difficile trovare quelli importanti~\cite{nist-sp-800-92}.
+    \item \textbf{Conservazione breve:} i log di accesso di Microsoft Entra ID, il servizio di identità di Azure, durano 7 giorni nel piano gratuito e 30 in quelli a pagamento~\cite{entra_data_retention}. Se l'intrusione viene scoperta mesi dopo e i log non sono stati esportati, le prove non ci sono più.
+    \item \textbf{Ritardi:} gli eventi non arrivano in tempo reale. CloudTrail li consegna in genere dopo alcuni minuti~\cite{aws_cloudtrail_concepts}, un tempo che può bastare a un attacco automatizzato.
+    \item \textbf{Copertura parziale:} il logging si configura per regione, account o singola risorsa, quindi basta una nuova risorsa non configurata per creare una zona d'ombra.
+\end{itemize}
+
+A questi si aggiunge un limite di fondo: trail, sink e diagnostic settings sono a loro volta risorse cloud, gestite con le stesse API e gli stessi permessi di tutte le altre. Chi ottiene i privilegi giusti può quindi modificarli o spegnerli, come vedremo nella prossima sezione.
